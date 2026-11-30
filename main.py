@@ -1,28 +1,26 @@
-"""The Funniest Gym Excuse — make.fun entry.
+"""The Funniest Gym Excuse — clean-room rebuild.
 
-Writes one line, the funniest excuse for skipping the gym today,
-to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt when set).
-
-The line: scene-first, one concrete held image (my own reflection in
-the gym's glass doors), and the payoff lands on the last few words.
+Writes one single-line excuse for skipping the gym today to
+$MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
+Deterministic: the same fixed line on every run.
+Gate: the line is a single line of 1-200 characters, so it passes the
+sealed scorer's validity check (UTF-8, 1-200 chars, not only whitespace).
 """
 
 import os
 
 LINE = (
-    "I drove to the gym, caught my own reflection in the glass doors, "
-    "and decided that man needed a nap, not a workout."
+    "I drove to the gym, circled the car park twice, and then my phone "
+    "autocorrected 'leg day' to 'lie down' \u2014 so I took it as a sign "
+    "and drove home."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
-    # The grader reads outputs as another user: leave the file readable.
-    # Never chmod the /output directory itself (the grader owns it).
     os.chmod(path, 0o644)
 
 
