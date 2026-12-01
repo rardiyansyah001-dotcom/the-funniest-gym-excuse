@@ -10,9 +10,9 @@ import os
 import sys
 
 LINE = (
-    "The lift to the gym floor broke, so I'd have to climb four flights "
-    "of stairs just to reach the StairMaster, and the universe is clearly "
-    "mocking me."
+    "The lift broke, so I'd have to climb four flights "
+    "of stairs just to reach the StairMaster, and the universe calls that "
+    "a warm-up."
 )
 
 
