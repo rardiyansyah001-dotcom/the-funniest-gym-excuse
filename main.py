@@ -1,40 +1,27 @@
 #!/usr/bin/env python3
-"""The Funniest Gym Excuse — v2.
+"""The Funniest Gym Excuse — v3: one line of text to /output/entry.txt.
 
-Writes one line: the funniest excuse for skipping the gym today.
-Stdlib only. Output goes to $MAKEFUN_OUTPUT_DIR/entry.txt when that
-variable is set, otherwise /output/entry.txt.
+Reads the output directory from MAKEFUN_OUTPUT_DIR when set, else /output.
+Writes exactly one line, UTF-8, then chmods only the file it created (0644).
+Python 3.13 standard library only.
 """
 
 import os
-import sys
 
 LINE = (
-    "The lift broke, so I'd have to climb four flights "
-    "of stairs just to reach the StairMaster, and the universe calls that "
-    "a warm-up."
+    "My protein shaker's been fermenting in the car since Tuesday, "
+    "and I'm not going back to the gym until it apologises first."
 )
 
 
-def main() -> int:
-    text = LINE.strip()
-    if not (1 <= len(text) <= 200):
-        print(f"entry must be 1-200 chars, got {len(text)}", file=sys.stderr)
-        return 1
-    if "\n" in text or "\r" in text:
-        print("entry must be exactly one line", file=sys.stderr)
-        return 1
-    if not text.strip():
-        print("entry must not be only whitespace", file=sys.stderr)
-        return 1
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text + "\n")
-    os.chmod(out_path, 0o644)
-    return 0
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(LINE + "\n")
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
